@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: prof-breno-ia
+    runtime: node
+    plan: starter
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /login
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: USUARIOS
+        sync: false
+      - key: LIMITE_DIARIO
+        value: "40"
+      - key: MODEL
+        value: claude-opus-5-5
+      - key: BRAPI_TOKEN
+        sync: false
+      - key: TWELVEDATA_API_KEY
+        sync: false

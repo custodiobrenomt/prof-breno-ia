@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Entrar · Prof. Breno IA</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Archivo:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#113a31;--panel:#fffdf7;--fg:#16201d;--mute:#5c6762;--line:#ded4bc;--gold:#d4ab4f;--gold-ink:#7b5a14;--cream:#efe4c6;--danger:#a8321f;
+  --serif:"DM Serif Display",Georgia,serif;--label:"Archivo",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 var(--body);display:grid;place-items:center;
+  padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));
+  background-image:radial-gradient(circle at 20% 10%,#1d5a4c 0,transparent 45%),radial-gradient(circle at 90% 90%,#0b2a23 0,transparent 50%)}
+.wrap{width:100%;max-width:400px;text-align:center}
+.seal{width:132px;height:132px;border-radius:50%;box-shadow:0 20px 50px -20px #000c}
+.wm{font:400 44px/1 var(--serif);color:var(--cream);margin-top:16px}
+.line{display:flex;align-items:center;gap:10px;justify-content:center;margin:10px 0 6px;color:var(--gold)}
+.line i{display:block;width:56px;height:2px;background:var(--gold)}
+.sub{font:700 11px var(--label);letter-spacing:4.5px;color:var(--gold)}
+form{margin-top:28px;background:var(--panel);border-radius:18px;padding:26px 22px;text-align:left;box-shadow:0 24px 60px -30px #000}
+h1{font:400 24px var(--serif);margin:0 0 4px}
+p.hint{margin:0 0 18px;color:var(--mute);font-size:14px}
+label{display:block;font:600 13px var(--body);margin:12px 0 6px}
+input{width:100%;font:16px var(--body);padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--fg)}
+input:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+button{margin-top:20px;width:100%;border:0;border-radius:12px;padding:12px;background:var(--bg);color:var(--cream);font:600 15px var(--body);cursor:pointer}
+button:hover{background:#1a4d41}
+button:disabled{opacity:.6;cursor:default}
+.err{color:var(--danger);font-size:14px;margin-top:12px;min-height:1.2em}
+.foot{color:#9fb8ae;font-size:12px;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="seal" src="/assets/seal.webp" alt="Prof. Breno · Academia Financeira">
+  <div class="wm">Prof. Breno</div>
+  <div class="line"><i></i>●<i></i></div>
+  <div class="sub">ACADEMIA FINANCEIRA</div>
+  <form id="f" autocomplete="on">
+    <h1>Entrar na IA</h1>
+    <p class="hint">Acesso exclusivo para o Prof. Breno e alunos.</p>
+    <label for="u">Usuário</label>
+    <input id="u" name="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    <label for="p">Senha</label>
+    <input id="p" name="senha" type="password" autocomplete="current-password" required>
+    <button id="b" type="submit">Entrar</button>
+    <div class="err" id="e" role="alert"></div>
+  </form>
+  <div class="foot">Esqueceu a senha? Fale com o Prof. Breno.</div>
+</div>
+<script src="/login.js"></script>
+</body>
+</html>
