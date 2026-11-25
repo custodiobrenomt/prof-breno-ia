@@ -73,7 +73,7 @@ Na Anthropic:
 4. Aguarde o deploy e abra o endereço `https://prof-breno-ia.onrender.com` (ou o que o Render mostrar).
 5. Opcional: em **Settings → Custom Domains**, conecte um domínio próprio, como `ia.profbreno.com.br`.
 
-O `render.yaml` usa o plano **Starter**, que fica sempre ligado. Ele é necessário porque relatórios com pesquisa podem levar alguns minutos. O plano gratuito "dorme" quando ninguém usa.
+O `render.yaml` usa o plano **Free**. Ele "dorme" após 15 minutos sem uso, e o primeiro acesso depois disso leva cerca de 1 minuto para acordar. Quando a turma crescer, troque para o **Starter** em Settings → Instance Type: ele fica sempre ligado e mantém a contagem do limite diário.
 
 ---
 
