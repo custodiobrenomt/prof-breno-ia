@@ -30,7 +30,9 @@ As chaves das APIs ficam **só no servidor**, nunca no navegador.
 | `prompts.js` | Instruções do assistente e de cada modo (Análise de ação, Fórmula, Resumo, E-book) |
 | `quotes.js` | Ferramenta de cotação: B3 pela brapi.dev e exterior pela Twelve Data |
 | `brapi.js` | Cliente da brapi (`GET /api/v2/stocks/quote`): vários tickers por chamada, trata 401/403/404/429 e campos vazios |
-| `public/` | Telas do site: `login.html`, `index.html`, `app.js`, logo |
+| `public/academia.html` + `academia.js` + `img/` | Página pública da Academia (endereço `/`) |
+| `public/index.html` + `app.js` | Chat de IA (endereço `/ia`, só com login) |
+| `public/login.html` | Tela de login (endereço `/login`) |
 
 ---
 
@@ -71,7 +73,19 @@ Na Anthropic:
 2. No Render: **New → Blueprint**, escolha o repositório. O arquivo `render.yaml` já configura tudo.
 3. Preencha as variáveis pedidas (`ANTHROPIC_API_KEY`, `USUARIOS` e, se tiver, `BRAPI_TOKEN` e `TWELVEDATA_API_KEY`). O `AUTH_SECRET` é gerado automaticamente.
 4. Aguarde o deploy e abra o endereço `https://prof-breno-ia.onrender.com` (ou o que o Render mostrar).
-5. Opcional: em **Settings → Custom Domains**, conecte um domínio próprio, como `ia.profbreno.com.br`.
+   - `/` → página da Academia (pública)
+   - `/ia` → chat de IA (pede login)
+
+## 3.1 Domínio próprio: profbrenofinancas.com.br
+
+1. No Render, abra o serviço → **Settings → Custom Domains** → **Add Custom Domain**:
+   - `profbrenofinancas.com.br`
+   - `www.profbrenofinancas.com.br`
+2. O Render mostra os registros DNS de cada um. No **registro.br**, entre em **Meus domínios → profbrenofinancas.com.br → DNS → Editar zona** e crie exatamente o que o Render pedir. Normalmente:
+   - Tipo **A**, nome em branco, valor `216.24.57.1`
+   - Tipo **CNAME**, nome `www`, valor `prof-breno-ia.onrender.com`
+3. Salve. Em alguns minutos (às vezes até algumas horas), o Render confirma o domínio e ativa o HTTPS sozinho.
+4. Depois disso, use `https://profbrenofinancas.com.br` na bio do Instagram. A IA fica em `https://profbrenofinancas.com.br/ia`.
 
 O `render.yaml` usa o plano **Free**. Ele "dorme" após 15 minutos sem uso, e o primeiro acesso depois disso leva cerca de 1 minuto para acordar. Quando a turma crescer, troque para o **Starter** em Settings → Instance Type: ele fica sempre ligado e mantém a contagem do limite diário.
 

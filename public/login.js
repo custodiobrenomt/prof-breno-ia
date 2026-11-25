@@ -12,7 +12,7 @@ f.addEventListener("submit", async (ev) => {
       body: JSON.stringify({ usuario: f.usuario.value, senha: f.senha.value }),
     });
     const j = await r.json().catch(() => ({}));
-    if (r.ok) { location.href = "/"; return; }
+    if (r.ok) { location.href = "/ia"; return; }
     e.textContent = j.error || "Não foi possível entrar.";
   } catch {
     e.textContent = "Sem conexão. Tente de novo.";

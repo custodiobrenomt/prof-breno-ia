@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prof. Breno Academia Financeira</title>
+<meta name="description" content="Prof. Breno Academia Financeira: imersão e cursos para certificações ANBIMA (CPA, CPA PRO), simulado nacional, ebooks, serviços para empresas e a IA do Prof. Breno.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: página única escura nas cores da marca (preto, verde, dourado, creme); abertura com São Paulo e a imersão; faixas alternadas. */
+:root {
+  color-scheme: dark;
+  --ink: #111214;          /* preto da marca */
+  --surface: #17191c;      /* faixas e cartões */
+  --green: #0f3d37;        /* verde da marca */
+  --line: #2a2d31;         /* divisórias */
+  --text: #f3ecdb;         /* creme */
+  --muted: #a9a698;        /* texto secundário */
+  --gold: #d8b25a;         /* dourado da marca */
+  --gold-deep: #9c7c33;
+  --display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --body: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body {
+  margin: 0; background: var(--ink); color: var(--text);
+  font-family: var(--body); font-size: 17px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+.wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.1; margin: 0; letter-spacing: -0.025em; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 6.2vw, 4.4rem); font-weight: 800; }
+h2 { font-size: clamp(1.8rem, 3.8vw, 2.7rem); }
+h3 { font-size: 1.2rem; letter-spacing: -0.015em; }
+p { margin: 0; }
+.gold { color: var(--gold); }
+.eyebrow { font: 600 0.76rem var(--display); letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+.lede { color: var(--muted); max-width: 60ch; }
+.num { font-family: var(--display); font-variant-numeric: tabular-nums; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font: 600 0.95rem var(--display); text-decoration: none; cursor: pointer;
+  padding: 14px 24px; border-radius: 10px; border: 1px solid transparent;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.btn-primary { background: var(--gold); color: #17130a; }
+.btn-primary:hover { background: #e8c672; }
+.btn-ghost { background: transparent; color: var(--text); border-color: #4a4c4f; }
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+.btn-dark { background: var(--ink); color: var(--text); }
+.btn-dark:hover { background: #24262a; }
+
+/* Faixa de sócios */
+.partner { background: var(--text); color: #17130a; font-size: 0.95rem; }
+.partner .wrap { display: flex; align-items: center; justify-content: space-between; gap: 10px 28px; flex-wrap: wrap; padding-block: 12px; }
+.partner p { flex: 1 1 420px; line-height: 1.45; }
+.partner strong { font: 800 1.02rem var(--display); letter-spacing: -0.01em; color: var(--green); }
+.partner a { font: 700 0.9rem var(--display); color: #17130a; text-decoration: none; background: var(--gold); border-radius: 999px; padding: 7px 16px; white-space: nowrap; }
+.partner a span { font-weight: 500; margin-left: 6px; }
+.partner a:hover { background: #e8c672; }
+
+/* Livro */
+.livro { background: radial-gradient(ellipse at 28% 40%, #1c2f63 0%, #0d1838 55%, #0a1026 100%); border-bottom: 1px solid var(--line); padding-block: 96px; }
+.livro .wrap { display: grid; grid-template-columns: auto 1fr; gap: 88px; align-items: center; }
+.livro-copy { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+.livro h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; }
+.livro .lede { color: #d5d9e6; font-size: 1.2rem; max-width: 46ch; }
+.livro .title { font: 600 1rem var(--display); color: var(--gold); }
+.stage { perspective: 1800px; padding: 10px 50px 10px 20px; }
+.book3d { --w: 340px; --t: 46px; position: relative; width: var(--w); aspect-ratio: 454 / 653; transform-style: preserve-3d; transform: rotateY(-28deg) rotateX(3deg); }
+.book3d img { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(calc(var(--t) / 2)); border-radius: 2px 5px 5px 2px; box-shadow: inset 4px 0 6px rgba(0,0,0,.35); }
+.book3d::before { content: ""; position: absolute; top: 1.2%; left: 0; width: var(--t); height: 97.6%;
+  transform: translateX(calc(var(--w) - var(--t) / 2 - 4px)) rotateY(90deg);
+  background: repeating-linear-gradient(90deg, #f4efe2 0 2px, #d9d2bf 2px 3px); }
+.book3d::after { content: ""; position: absolute; inset: 0; transform: translateZ(calc(var(--t) / -2)); background: #0a1026; border-radius: 2px 5px 5px 2px; box-shadow: -26px 22px 50px rgba(0,0,0,.65); }
+
+/* Cabeçalho */
+header.top { position: sticky; top: 0; z-index: 10; background: rgba(17,18,20,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px 28px; padding-block: 12px; flex-wrap: wrap; }
+.brand img { height: 46px; width: auto; }
+nav.links { display: flex; align-items: center; gap: 6px 20px; flex-wrap: wrap; font: 500 0.88rem var(--display); }
+nav.links a { text-decoration: none; color: var(--muted); padding: 4px 0; }
+nav.links a:hover { color: var(--gold); }
+nav.links a.pill { color: var(--gold); border: 1px solid var(--gold-deep); border-radius: 999px; padding: 6px 14px; }
+nav.links a.pill:hover { background: var(--gold); color: #17130a; }
+nav.links a.pill.ia { background: var(--gold); color: #17130a; border-color: var(--gold); }
+nav.links a.pill.ia:hover { background: #e8c672; }
+
+.menu-btn { display: none; font: 600 0.9rem var(--display); color: var(--gold); background: none; border: 1px solid var(--gold-deep); border-radius: 8px; padding: 9px 16px; cursor: pointer; }
+.buybar { display: none; }
+
+/* Abertura: São Paulo + imersão */
+.hero {
+  position: relative; isolation: isolate;
+  background: #0b1220 url("img/sao-paulo.svg") center bottom / cover no-repeat;
+  border-bottom: 1px solid var(--line);
+}
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(10,13,16,.93) 0%, rgba(10,13,16,.78) 42%, rgba(10,13,16,.12) 78%), linear-gradient(0deg, rgba(10,13,16,.55), rgba(10,13,16,0) 40%); }
+.hero .wrap { padding-block: 84px 96px; }
+.hero-copy { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+.hero-photo { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.hero-photo .portrait { width: min(380px, 34vw); }
+.hero-photo figcaption { text-align: center; font: 700 1.15rem var(--display); letter-spacing: -0.01em; background: rgba(17,18,20,.78); border: 1px solid #4a4c4f; border-radius: 10px; padding: 8px 18px; }
+.hero-photo figcaption small { display: block; font: 600 0.66rem var(--display); letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+figure { margin: 0; }
+.hero h1 { max-width: 13ch; }
+.hero .lede { color: #d6d0c0; }
+.date { font: 700 clamp(1.3rem, 3vw, 1.9rem) var(--display); letter-spacing: -0.02em; color: var(--gold); }
+.facts { list-style: none; padding: 0; margin: 0; display: flex; gap: 12px; flex-wrap: wrap; }
+.facts li { background: rgba(17,18,20,.72); border: 1px solid #4a4c4f; border-radius: 10px; padding: 10px 16px; }
+.facts span { display: block; font: 600 0.66rem var(--display); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.facts b { font: 600 1rem var(--display); }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+
+/* Simulado */
+.simulado { background: var(--gold); color: #17130a; }
+.simulado .wrap { padding-block: 44px; display: grid; grid-template-columns: auto 1fr auto; gap: 36px; align-items: center; }
+.cal { background: var(--ink); color: var(--text); border-radius: 14px; width: 124px; text-align: center; overflow: hidden; }
+.cal span { display: block; background: var(--green); font: 700 0.74rem var(--display); letter-spacing: 0.2em; padding: 7px 0; color: var(--gold); }
+.cal b { display: block; font: 800 3.2rem/1.15 var(--display); padding-bottom: 6px; }
+.simulado .eyebrow { color: #4d3c12; }
+.simulado h2 { margin-block: 6px 14px; }
+.chips { display: flex; gap: 10px; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; }
+.chips li { font: 600 0.9rem var(--display); border: 1.5px solid #17130a; border-radius: 999px; padding: 6px 14px; }
+
+section { padding-block: 84px; }
+section.band { background: var(--surface); border-block: 1px solid var(--line); }
+.head { display: flex; flex-direction: column; gap: 14px; margin-bottom: 40px; }
+
+/* Aplicativo */
+.app { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 56px; align-items: center; }
+.app-copy { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+.bignum { font: 800 clamp(3.6rem, 9vw, 6rem)/1 var(--display); letter-spacing: -0.04em; color: var(--gold); }
+.bignum small { display: block; font: 600 1.15rem var(--display); letter-spacing: -0.01em; color: var(--text); margin-top: 10px; }
+.phone { justify-self: center; width: 250px; border: 2px solid #3a3d41; border-radius: 34px; padding: 14px; background: #0c0d0e; }
+.screen { background: var(--green); border-radius: 22px; padding: 22px 16px; display: flex; flex-direction: column; gap: 12px; }
+.screen img { width: 54px; }
+.q { font: 600 0.84rem/1.4 var(--display); }
+.opt { font-size: 0.78rem; background: rgba(17,18,20,.45); border: 1px solid rgba(243,236,219,.18); border-radius: 8px; padding: 8px 10px; }
+.opt.ok { border-color: var(--gold); color: var(--gold); }
+.bar { height: 6px; border-radius: 3px; background: rgba(17,18,20,.5); overflow: hidden; }
+.bar i { display: block; width: 62%; height: 100%; background: var(--gold); }
+
+/* Cursos */
+.courses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.course { background: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.course .tag { font: 600 0.68rem var(--display); letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+.course p { color: var(--muted); font-size: 0.95rem; }
+.pricebar { margin-top: 16px; background: var(--green); border-radius: var(--radius); padding: 28px 30px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.price { font: 800 2.8rem/1 var(--display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.price small { font: 500 0.95rem var(--body); letter-spacing: 0; color: #c9d4cf; margin-left: 8px; }
+.pricebar p { color: #c9d4cf; font-size: 0.95rem; max-width: 44ch; margin-top: 8px; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* Sobre */
+.about { display: grid; grid-template-columns: auto 1fr; gap: 56px; align-items: center; }
+.portrait { width: min(340px, 78vw); aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #1b5a51, var(--green) 70%);
+  box-shadow: 0 0 0 3px var(--ink), 0 0 0 5px var(--gold); }
+.portrait img { width: 100%; height: 100%; object-fit: cover; }
+.cutout { width: min(400px, 80vw); height: auto; -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 99%); mask-image: linear-gradient(180deg, #000 72%, transparent 99%); }
+.about-copy { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.creds { list-style: none; padding: 0; margin: 4px 0 0; display: flex; gap: 10px; flex-wrap: wrap; }
+.creds li { font: 600 0.86rem var(--display); border: 1px solid var(--gold-deep); color: var(--gold); border-radius: 999px; padding: 6px 14px; }
+
+/* Ebooks */
+.books { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+.book { display: flex; flex-direction: column; gap: 10px; }
+.book img { width: 100%; height: auto; aspect-ratio: 560 / 794; border-radius: 8px; border: 1px solid var(--line); box-shadow: 0 14px 30px rgba(0,0,0,.4); }
+.book h3 { font-size: 0.98rem; line-height: 1.3; }
+.book button { font: 600 0.84rem var(--display); color: var(--gold); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+.book button:hover { text-decoration: underline; }
+.free { font: 700 0.66rem var(--display); letter-spacing: 0.14em; text-transform: uppercase; color: #17130a; background: var(--gold); border-radius: 4px; padding: 3px 8px; align-self: flex-start; }
+
+/* Serviços */
+.services { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.services li { display: grid; grid-template-columns: 1fr 1.3fr auto; gap: 24px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.services p { color: var(--muted); font-size: 0.95rem; }
+.note { margin-top: 18px; color: var(--muted); font-size: 0.92rem; }
+
+/* Trabalhe conosco + contato */
+.work { background: var(--green); border-radius: 20px; padding: 44px; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; }
+.work .lede { color: #c9d4cf; }
+.work-copy { display: flex; flex-direction: column; gap: 14px; }
+.addr { font: 600 1.02rem var(--display); overflow-wrap: anywhere; }
+.contact { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.channel { background: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+footer { padding-block: 36px; color: var(--muted); font-size: 0.86rem; }
+footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+footer img { height: 40px; width: auto; }
+
+dialog { width: min(480px, calc(100% - 32px)); border: 1px solid var(--gold-deep); border-radius: 18px; background: var(--surface); color: var(--text); padding: 28px; }
+dialog::backdrop { background: rgba(5,6,7,.78); }
+dialog form { display: flex; flex-direction: column; gap: 16px; }
+dialog .summary { background: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+dialog .summary b { font-weight: 600; }
+dialog .summary span { font: 600 0.95rem var(--display); color: var(--gold); white-space: nowrap; }
+dialog p { color: var(--muted); font-size: 0.95rem; }
+
+@media (max-width: 940px) {
+  .simulado .wrap { grid-template-columns: auto 1fr; }
+  .simulado .btn { grid-column: 1 / -1; justify-self: start; }
+  .app, .about, .work { grid-template-columns: 1fr; }
+  .about { justify-items: start; gap: 32px; }
+  .courses { grid-template-columns: repeat(2, 1fr); }
+  .books { grid-template-columns: repeat(4, 1fr); }
+  .services li { grid-template-columns: 1fr; gap: 10px; }
+  .services li .btn { justify-self: start; }
+  .hero::before { background: linear-gradient(0deg, rgba(10,13,16,.6), rgba(10,13,16,.86)); }
+  .cutout { width: min(300px, 70vw); }
+  .livro .wrap { grid-template-columns: 1fr; gap: 48px; }
+  .livro { padding-block: 64px; }
+  .book3d { --w: 250px; --t: 36px; }
+  .stage { justify-self: center; }
+}
+@media (max-width: 600px) {
+  body { font-size: 16px; padding-bottom: 76px; }
+  html { scroll-padding-top: 70px; }
+  .wrap { width: calc(100% - 36px); }
+  section { padding-block: 52px; }
+  .head { margin-bottom: 28px; }
+  h2 { font-size: 1.65rem; }
+
+  /* faixa de sócios compacta e centralizada */
+  .partner { font-size: 0.84rem; text-align: center; }
+  .partner .wrap { flex-direction: column; gap: 10px; padding-block: 14px; }
+  .partner p { flex: none; }
+  .partner strong { display: block; font-size: 1.05rem; margin-bottom: 2px; }
+  .partner a { white-space: normal; }
+
+  /* cabeçalho com menu recolhido */
+  .top .wrap { flex-wrap: wrap; padding-block: 10px; }
+  .brand img { height: 40px; }
+  .menu-btn { display: inline-flex; }
+  nav.links { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 0; font-size: 1rem; padding-bottom: 8px; }
+  header.top.open nav.links { display: flex; }
+  nav.links a { padding: 13px 2px; border-top: 1px solid var(--line); color: var(--text); }
+  nav.links a.pill { border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 13px 2px; color: var(--gold); }
+
+  /* abertura: São Paulo no topo, texto centralizado */
+  .hero { background: #081311 url("img/sao-paulo.svg") 76% top / auto 300px no-repeat; }
+  .hero::before { background: linear-gradient(180deg, rgba(8,19,17,0) 0, rgba(8,19,17,0) 150px, rgba(8,19,17,.92) 262px, #081311 300px); }
+  .hero .wrap { padding-block: 216px 44px; }
+  .hero-copy { align-items: center; text-align: center; gap: 16px; }
+  .hero h1 { font-size: 2.5rem; max-width: none; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
+  .facts li { padding: 10px 6px; }
+  .facts span { font-size: 0.58rem; letter-spacing: 0.1em; }
+  .facts b { font-size: 0.86rem; }
+  .hero-actions { flex-direction: column; align-items: stretch; width: 100%; }
+  .btn { padding: 15px 20px; }
+
+  /* simulado */
+  .simulado .wrap { grid-template-columns: 1fr; gap: 18px; padding-block: 36px; justify-items: center; text-align: center; }
+  .simulado h2 { font-size: 1.7rem; }
+  .cal { width: 104px; }
+  .cal b { font-size: 2.6rem; }
+  .chips { justify-content: center; }
+  .simulado .btn { width: 100%; justify-self: stretch; }
+
+  /* livro */
+  .livro { padding-block: 48px 52px; }
+  .livro .wrap { gap: 36px; }
+  .stage { padding: 0 30px 0 0; }
+  .book3d { --w: 210px; --t: 30px; }
+  .livro-copy { align-items: center; text-align: center; gap: 16px; }
+  .livro h2 { font-size: 1.9rem; }
+  .livro .lede { font-size: 1.02rem; }
+  .livro-copy .btn { width: 100%; }
+
+  /* aplicativo */
+  .app { gap: 36px; }
+  .app-copy { align-items: center; text-align: center; }
+  .app-copy .btn { width: 100%; }
+  .bignum { font-size: 4rem; }
+  .phone { width: 220px; }
+
+  /* cursos: cartões em carrossel horizontal */
+  .courses { display: flex; overflow-x: auto; gap: 12px; scroll-snap-type: x mandatory; margin-inline: -18px; padding: 0 18px 10px; -webkit-overflow-scrolling: touch; }
+  .course { flex: 0 0 78%; scroll-snap-align: center; padding: 20px; }
+  .pricebar { padding: 24px 20px; text-align: center; justify-content: center; }
+  .pricebar p { margin-inline: auto; }
+  .price { font-size: 2.4rem; }
+  .actions { width: 100%; flex-direction: column; }
+
+  /* quem ensina */
+  .about { justify-items: center; text-align: center; gap: 20px; }
+  .about-copy { align-items: center; }
+  .creds { justify-content: center; }
+  .cutout { width: min(250px, 66vw); }
+
+  /* ebooks */
+  .books { grid-template-columns: repeat(2, 1fr); gap: 22px 14px; }
+  .book h3 { font-size: 0.9rem; }
+
+  /* serviços */
+  .services li { grid-template-columns: 1fr; gap: 8px; padding: 18px 0; }
+  .services li .btn { padding: 10px 16px; font-size: 0.86rem; }
+
+  .work { padding: 28px 20px; text-align: center; }
+  .work-copy { align-items: center; }
+  .work .row, .channel .row { width: 100%; flex-direction: column; }
+  .contact { grid-template-columns: 1fr; }
+  .channel { padding: 22px 20px; }
+  footer .wrap { flex-direction: column; text-align: center; }
+
+  /* barra fixa de compra */
+  .buybar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 16px; background: rgba(17,18,20,.97); border-top: 1px solid var(--gold-deep); }
+  .buybar b { display: block; font: 700 0.88rem var(--display); }
+  .buybar span { display: block; font-size: 0.74rem; color: var(--muted); }
+  .buybar .btn { padding: 12px 16px; font-size: 0.88rem; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+
+<aside class="partner" aria-label="Seja nosso sócio">
+  <div class="wrap">
+    <p><strong>Seja nosso sócio!</strong> Estamos com vários projetos em andamento e precisamos também de investidores que acreditem na nossa marca. Entre em contato no nosso e-mail e te mandaremos nosso plano de negócios para os próximos 4 anos.</p>
+    <a href="mailto:custodiobrenomt@gmail.com?subject=Quero%20ser%20s%C3%B3cio">Saiba mais! <span>custodiobrenomt@gmail.com</span></a>
+  </div>
+</aside>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="img/logo.png" alt="Prof. Breno Academia Financeira" width="576" height="160"></a>
+    <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="links" id="menu" aria-label="Seções">
+      <a href="#imersao">Imersão</a>
+      <a href="#simulado">Simulado</a>
+      <a href="#livro">Livro</a>
+      <a href="#aplicativo">Aplicativo</a>
+      <a href="#cursos">Cursos</a>
+      <a href="#ebooks">Ebooks</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#contato">Contato</a>
+      <a class="pill" href="#trabalhe-conosco">Trabalhe conosco</a>
+      <a class="pill ia" href="/ia">IA do Prof. Breno</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <div class="hero" id="imersao">
+    <div class="wrap">
+      <div class="hero-copy">
+      <span class="eyebrow">Imersão presencial em São Paulo</span>
+      <h1>Imersão <span class="gold">CPA PRO - I</span></h1>
+      <p class="date">12 e 13 de dezembro de 2026</p>
+      <p class="lede">Dois dias presenciais em São Paulo, com o Prof. Breno, dedicados à sua aprovação na CPA PRO - I.</p>
+      <ul class="facts">
+        <li><span>Local</span><b>São Paulo, SP</b></li>
+        <li><span>Formato</span><b>Presencial</b></li>
+        <li><span>Investimento</span><b class="num">R$ 450,00</b></li>
+      </ul>
+      <div class="hero-actions">
+        <button class="btn btn-primary" type="button" data-buy="imersao">Garantir minha vaga</button>
+        <a class="btn btn-ghost" href="#simulado">Ver o simulado de 20/12</a>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="simulado" id="simulado">
+    <div class="wrap">
+      <div class="cal" aria-hidden="true"><span>DEZ 2026</span><b>20</b></div>
+      <div>
+        <span class="eyebrow">Simulado Nacional · 20/12/2026</span>
+        <h2>Simulado Nacional CPA PRO - I</h2>
+        <ul class="chips">
+          <li>Com premiações</li>
+          <li>No mesmo modelo da prova</li>
+        </ul>
+      </div>
+      <button class="btn btn-dark" type="button" data-buy="simulado">Quero participar</button>
+    </div>
+  </div>
+
+  <div class="livro" id="livro">
+    <div class="wrap">
+      <div class="stage"><div class="book3d"><img src="img/livro-capa.jpg" alt="Capa do livro O Brasil tem jeito, de Breno Custódio" width="820" height="1179"></div></div>
+      <div class="livro-copy">
+        <span class="eyebrow">Livro físico</span>
+        <h2>Em breve, lançamento do <span class="gold">livro físico!</span></h2>
+        <p class="lede">Mais que um livro, um manual econômico moderno com o passo a passo para mudar a economia brasileira em 4 anos.</p>
+        <p class="title">O Brasil tem jeito · Breno Custódio</p>
+        <button class="btn btn-primary" type="button" data-buy="livro">Quero ser avisado do lançamento</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="aplicativo">
+    <div class="wrap app">
+      <div class="app-copy">
+        <span class="eyebrow">Aplicativo próprio</span>
+        <div class="bignum">+2.000<small>questões exclusivas e atualizadas</small></div>
+        <p class="lede">A Academia tem aplicativo próprio para você treinar para as certificações ANBIMA onde estiver, com um banco de mais de 2 mil questões exclusivas e atualizadas.</p>
+        <button class="btn btn-primary" type="button" data-buy="app">Quero acesso ao aplicativo</button>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="screen">
+          <img src="img/selo.png" alt="">
+          <div class="bar"><i></i></div>
+          <p class="q">Questão de treino no mesmo estilo da prova</p>
+          <div class="opt">Alternativa A</div>
+          <div class="opt ok">Alternativa B ✓</div>
+          <div class="opt">Alternativa C</div>
+          <div class="opt">Alternativa D</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cursos" class="band">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Cursos</span>
+        <h2>Cinco cursos, no seu ritmo</h2>
+        <p class="lede">Todos os cursos são dados em aulas individuais. Você paga por aula e avança conforme a sua agenda e a data da sua prova.</p>
+      </div>
+      <div class="courses">
+        <article class="course"><span class="tag">ANBIMA</span><h3>Preparatório ANBIMA CPA</h3><p>Preparação para a prova CPA, com revisão do conteúdo e resolução de questões.</p></article>
+        <article class="course"><span class="tag">ANBIMA</span><h3>CPA PRO - R</h3><p>Preparação direcionada para a certificação CPA PRO - R, do conteúdo ao treino de prova.</p></article>
+        <article class="course"><span class="tag">ANBIMA</span><h3>CPA PRO - I</h3><p>Preparação direcionada para a certificação CPA PRO - I, do conteúdo ao treino de prova.</p></article>
+        <article class="course"><span class="tag">Ferramentas</span><h3>HP12c para certificações ANBIMA</h3><p>Como usar a calculadora HP 12c para resolver as questões de cálculo das provas.</p></article>
+        <article class="course"><span class="tag">Tecnologia</span><h3>Inteligência artificial para finanças</h3><p>Uso prático de inteligência artificial no dia a dia de quem trabalha com finanças.</p></article>
+      </div>
+      <div class="pricebar">
+        <div>
+          <div class="price">R$ 75,00<small>por aula</small></div>
+          <p>Aula individual com tudo incluso. Para pacotes de aulas, peça uma cotação.</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" data-buy="aula">Agendar aula</button>
+          <button class="btn btn-ghost" type="button" data-buy="pacote">Cotar pacote</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="wrap about">
+      <img class="cutout" src="img/breno-recorte.png" alt="Prof. Breno" width="733" height="789">
+      <div class="about-copy">
+        <span class="eyebrow">Quem ensina</span>
+        <h2>Prof. Breno</h2>
+        <p class="lede">Professor de certificações ANBIMA e finanças aplicadas. Conduz pessoalmente as aulas individuais, a imersão presencial e o Simulado Nacional.</p>
+        <ul class="creds">
+          <li>11 anos de banco</li>
+          <li>Mestrando FGV</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://www.instagram.com/profbrenocertificacoes" target="_blank" rel="noopener">Seguir @profbrenocertificacoes</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="ebooks" class="band">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Ebooks · Coleção Prof. Breno</span>
+        <h2>Onze títulos para o seu dinheiro e a sua carreira</h2>
+        <p class="lede">Escolha um título e fale com a gente para receber o seu.</p>
+      </div>
+      <div class="books" id="books"></div>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Serviços para empresas</span>
+        <h2>Finanças aplicadas ao seu negócio</h2>
+      </div>
+      <ul class="services">
+        <li><h3>Assessoria contábil</h3><p>Apoio contábil para manter as contas da sua empresa em ordem.</p><button class="btn btn-ghost" type="button" data-buy="contabil">Consultar valor</button></li>
+        <li><h3>Pesquisa de mercado</h3><p>Levantamento e análise de mercado para apoiar as decisões do seu negócio.</p><button class="btn btn-ghost" type="button" data-buy="pesquisa">Consultar valor</button></li>
+        <li><h3>Avaliação do valor da sua empresa</h3><p>Descubra quanto vale a sua empresa.</p><button class="btn btn-ghost" type="button" data-buy="valuation">Consultar valor</button></li>
+        <li><h3>Recuperação de créditos tributários</h3><p>Identificação e recuperação de créditos tributários da sua empresa.</p><button class="btn btn-ghost" type="button" data-buy="tributos">Consultar valor</button></li>
+        <li><h3>Proteção da oscilação do dólar</h3><p>Para importadores que querem se proteger da variação do câmbio.</p><button class="btn btn-ghost" type="button" data-buy="dolar">Consultar valor</button></li>
+      </ul>
+      <p class="note">Os valores dos serviços são definidos caso a caso. Entre em contato para receber uma proposta.</p>
+    </div>
+  </section>
+
+  <section id="trabalhe-conosco" style="padding-top:0">
+    <div class="wrap">
+      <div class="work">
+        <div class="work-copy">
+          <span class="eyebrow">Trabalhe conosco</span>
+          <h2>Mande seu currículo para o nosso e-mail</h2>
+          <p class="lede">Quer fazer parte da Academia Financeira? Envie seu currículo para o endereço abaixo.</p>
+          <span class="addr">custodiobrenomt@gmail.com</span>
+        </div>
+        <div class="row">
+          <a class="btn btn-primary" href="mailto:custodiobrenomt@gmail.com?subject=Curr%C3%ADculo%20-%20Trabalhe%20conosco">Enviar currículo</a>
+          <button class="btn btn-ghost" type="button" data-copy="custodiobrenomt@gmail.com">Copiar e-mail</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="band">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Contato</span>
+        <h2>Fale com o Prof. Breno</h2>
+        <p class="lede">Para agendar aulas, cotar pacotes, se inscrever na imersão ou pedir uma proposta de serviço.</p>
+      </div>
+      <div class="contact">
+        <div class="channel">
+          <span class="eyebrow">Instagram</span>
+          <span class="addr">@profbrenocertificacoes</span>
+          <div class="row"><a class="btn btn-primary" href="https://www.instagram.com/profbrenocertificacoes" target="_blank" rel="noopener">Abrir Instagram</a></div>
+        </div>
+        <div class="channel">
+          <span class="eyebrow">E-mail</span>
+          <span class="addr">custodiobrenomt@gmail.com</span>
+          <div class="row">
+            <a class="btn btn-primary" href="mailto:custodiobrenomt@gmail.com">Escrever e-mail</a>
+            <button class="btn btn-ghost" type="button" data-copy="custodiobrenomt@gmail.com">Copiar endereço</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo.png" alt="Prof. Breno Academia Financeira" width="576" height="160">
+    <span>© 2026 Prof. Breno Academia Financeira · @profbrenocertificacoes · custodiobrenomt@gmail.com</span>
+  </div>
+</footer>
+
+<div class="buybar">
+  <div><b>Imersão CPA PRO - I</b><span>12 e 13/12 · São Paulo · R$ 450,00</span></div>
+  <button class="btn btn-primary" type="button" data-buy="imersao">Garantir vaga</button>
+</div>
+
+<dialog id="buy" aria-labelledby="buy-title">
+  <form method="dialog">
+    <span class="eyebrow" id="buy-kind">Pedido</span>
+    <h2 id="buy-title" style="font-size:1.5rem">Produto</h2>
+    <div class="summary"><b id="buy-name">Produto</b><span id="buy-price"></span></div>
+    <p id="buy-text"></p>
+    <div class="row" id="buy-actions"></div>
+    <span class="addr" style="font-size:.92rem">custodiobrenomt@gmail.com</span>
+    <div class="row"><button class="btn btn-ghost" type="submit">Fechar</button></div>
+  </form>
+</dialog>
+
+<script src="/academia.js"></script>
+</body>
+</html>

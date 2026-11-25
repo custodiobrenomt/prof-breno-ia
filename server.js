@@ -124,12 +124,15 @@ function requireAuth(req, res, next) {
   next();
 }
 
-app.get(["/", "/index.html"], (req, res) => {
+// Página pública da Academia (raiz do domínio)
+app.get(["/", "/academia.html"], (req, res) => res.sendFile(path.join(PUBLIC, "academia.html")));
+// Chat de IA (só com login)
+app.get(["/ia", "/ia/", "/index.html"], (req, res) => {
   if (!readSession(req)) return res.redirect("/login");
   res.sendFile(path.join(PUBLIC, "index.html"));
 });
 app.get("/login", (req, res) => {
-  if (readSession(req)) return res.redirect("/");
+  if (readSession(req)) return res.redirect("/ia");
   res.sendFile(path.join(PUBLIC, "login.html"));
 });
 app.use(express.static(PUBLIC, { index: false, maxAge: IS_PROD ? "1h" : 0 }));
