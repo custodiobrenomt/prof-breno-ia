@@ -342,8 +342,8 @@ app.post("/api/chat", requireAuth, express.json({ limit: "45mb" }), async (req, 
         toolUses.map(async (t) => {
           if (t.name !== "cotacao") return { type: "tool_result", tool_use_id: t.id, is_error: true, content: "Ferramenta desconhecida." };
           const input = parseCotacaoInput(t.input);
-          if (!input) return { type: "tool_result", tool_use_id: t.id, is_error: true, content: "Entrada inválida: informe um ticker válido." };
-          send("status", { text: `📈 Cotação de ${input.ticker.toUpperCase()}${input.historico !== "nenhum" ? ` (histórico ${input.historico})` : ""}` });
+          if (!input) return { type: "tool_result", tool_use_id: t.id, is_error: true, content: "Entrada inválida: informe ao menos um ticker válido em tickers." };
+          send("status", { text: `📈 Cotação de ${input.tickers.map((x) => x.toUpperCase()).join(", ")}${input.historico !== "nenhum" ? ` (histórico ${input.historico})` : ""}` });
           try {
             const out = await runCotacao(input);
             return { type: "tool_result", tool_use_id: t.id, content: String(out).slice(0, 40_000) };

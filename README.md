@@ -28,7 +28,8 @@ As chaves das APIs ficam **só no servidor**, nunca no navegador.
 |---|---|
 | `server.js` | Login, limites de uso, chamada da IA com pesquisa web e cotações (resposta em tempo real) |
 | `prompts.js` | Instruções do assistente e de cada modo (Análise de ação, Fórmula, Resumo, E-book) |
-| `quotes.js` | Ferramenta de cotação (brapi.dev e Twelve Data) |
+| `quotes.js` | Ferramenta de cotação: B3 pela brapi.dev e exterior pela Twelve Data |
+| `brapi.js` | Cliente da brapi (`GET /api/v2/stocks/quote`): vários tickers por chamada, trata 401/403/404/429 e campos vazios |
 | `public/` | Telas do site: `login.html`, `index.html`, `app.js`, logo |
 
 ---
@@ -59,7 +60,7 @@ Na Anthropic:
 | `USUARIOS` | `breno:SenhaForte:admin,ana:senha-ana` | Usuários no formato `usuario:senha[:admin]`, separados por vírgula |
 | `LIMITE_DIARIO` | `40` | Mensagens por aluno por dia (o admin não tem limite) |
 | `MODEL` | `claude-opus-5-5` | Modelo da IA. Mais barato: `claude-sonnet-5-5` |
-| `BRAPI_TOKEN` | | Token da brapi.dev (opcional) |
+| `BRAPI_TOKEN` | | Chave da brapi.dev (brapi.dev/dashboard). Sem ela, só PETR4, VALE3, MGLU3 e ITUB4 funcionam |
 | `TWELVEDATA_API_KEY` | | Chave da Twelve Data (opcional) |
 
 ---
@@ -105,6 +106,16 @@ npm run dev
 Depois, abra http://localhost:3000.
 
 ---
+
+## Cotações da B3 (brapi.dev)
+
+O site usa a rota `GET /api/v2/stocks/quote` da brapi. A chave é lida da variável `BRAPI_TOKEN` e enviada no header `Authorization: Bearer`. Ela nunca vai para o navegador nem para o repositório.
+
+- Vários ativos são pedidos numa chamada só. No plano **Gratuito**, a brapi aceita **1 ativo por chamada**: o site percebe isso sozinho e faz uma chamada por ativo.
+- Ticker que não existe aparece em `naoEncontrados`. A IA avisa e busca na internet.
+- Limite atingido (erro 429): o site espera o tempo do `Retry-After` quando ele for de até 10 segundos e tenta de novo uma vez. Se for maior, a IA usa a pesquisa web.
+- Campos que a brapi não informa ficam vazios (`null`) e a IA é instruída a não inventá-los.
+- O plano Gratuito tem 15.000 requisições por mês. Acompanhe em brapi.dev/dashboard.
 
 ## Custos e cuidados
 
