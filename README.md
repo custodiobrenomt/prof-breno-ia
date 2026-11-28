@@ -33,6 +33,7 @@ As chaves das APIs ficam **só no servidor**, nunca no navegador.
 | `public/academia.html` + `academia.js` + `img/` | Página pública da Academia (endereço `/`) |
 | `public/index.html` + `app.js` | Chat de IA (endereço `/ia`, só com login) |
 | `public/login.html` | Tela de login (endereço `/login`) |
+| `public/hp12c.html` + `hp12c.js` + `hp12c-engine.js` | Calculadora financeira RPN com as funções da HP 12C (endereço `/hp12c`, pública) |
 
 ---
 
@@ -75,6 +76,7 @@ Na Anthropic:
 4. Aguarde o deploy e abra o endereço `https://prof-breno-ia.onrender.com` (ou o que o Render mostrar).
    - `/` → página da Academia (pública)
    - `/ia` → chat de IA (pede login)
+   - `/hp12c` → calculadora financeira (pública)
 
 ## 3.1 Domínio próprio: profbrenofinancas.com.br
 

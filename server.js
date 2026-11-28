@@ -126,6 +126,8 @@ function requireAuth(req, res, next) {
 
 // Página pública da Academia (raiz do domínio)
 app.get(["/", "/academia.html"], (req, res) => res.sendFile(path.join(PUBLIC, "academia.html")));
+// Calculadora financeira (pública)
+app.get(["/hp12c", "/hp12c/"], (req, res) => res.sendFile(path.join(PUBLIC, "hp12c.html")));
 // Chat de IA (só com login)
 app.get(["/ia", "/ia/", "/index.html"], (req, res) => {
   if (!readSession(req)) return res.redirect("/login");

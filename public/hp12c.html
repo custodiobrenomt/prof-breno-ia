@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Calculadora Prof. Breno</title>
+<meta name="description" content="Calculadora financeira RPN gratuita do Prof. Breno, com as funções da HP 12C para treinar para as certificações ANBIMA.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Archivo:wght@500;600;700;800&family=Share+Tech+Mono&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: uma calculadora financeira RPN em paisagem (39 teclas, 10 colunas) sobre fundo verde da marca; abaixo, pilha e registradores ao vivo e um guia rápido. Visual único escuro. */
+:root{
+  color-scheme:dark;
+  --page:#0c211c; --page-2:#123b33;
+  --body:#1b1c1e; --body-edge:#0e0f10; --plate:#26272a;
+  --key:#2c2d31; --key-top:#3a3b40; --key-band:#1f2023; --key-txt:#f4efe3;
+  --gold:#d6ad52; --gold-ink:#2a2006; --teal:#57c2a6; --teal-ink:#08231c;
+  --lcd:#b9c4a8; --lcd-2:#a6b394; --lcd-ink:#1d2419;
+  --cream:#f1e6c8; --mute:#a9b5ae; --line:#2f4a42;
+  --serif:"DM Serif Display",Georgia,serif; --label:"Archivo",system-ui,sans-serif; --mono:"Share Tech Mono",ui-monospace,monospace; --text:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,var(--page-2),var(--page) 60%) fixed,var(--page);color:var(--cream);font:15px/1.6 var(--text);
+  padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+header.page{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header.page .back{display:inline-block;color:var(--gold);text-decoration:none;font:600 13px var(--text);margin-bottom:6px}
+header.page .back:hover{text-decoration:underline}
+header.page h1{font:400 clamp(24px,3.4vw,34px)/1.1 var(--serif);margin:0;text-wrap:balance}
+header.page h1 span{color:var(--gold)}
+header.page p{margin:4px 0 0;color:var(--mute);font-size:14px;max-width:62ch}
+
+/* ---------- Calculadora ---------- */
+.calc-shell{container-type:inline-size;width:100%}
+.calc{position:relative;background:linear-gradient(180deg,#232427,var(--body) 30%,var(--body-edge));border-radius:2.2cqw;padding:2.4cqw 2.4cqw 2.8cqw;
+  box-shadow:0 2.5cqw 5cqw -1.5cqw #000c, inset 0 0.25cqw 0 #ffffff14, inset 0 -0.5cqw 0 #00000080;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.head{display:grid;grid-template-columns:1fr auto;gap:2.6cqw;align-items:center;margin-bottom:2.2cqw}
+.lcd-frame{background:#0d0e0f;border-radius:1.2cqw;padding:1.1cqw;box-shadow:inset 0 0.3cqw 0.8cqw #000}
+.lcd{background:linear-gradient(180deg,var(--lcd),var(--lcd-2));border-radius:0.6cqw;padding:0.9cqw 1.8cqw 0.6cqw;color:var(--lcd-ink);position:relative;overflow:hidden}
+.lcd::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#ffffff22 0 30%,transparent 30%);pointer-events:none}
+.digits{font:400 6.6cqw/1.05 var(--mono);text-align:right;white-space:nowrap;letter-spacing:0.15cqw;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:clip}
+.ann{display:flex;gap:1.6cqw;font:700 1.25cqw/1 var(--label);letter-spacing:0.12cqw;min-height:1.6cqw;margin-top:0.3cqw}
+.ann span{opacity:0}.ann span.on{opacity:.9}
+.ann .sp{flex:1}
+.brand{display:flex;align-items:center;gap:1.4cqw;padding-right:0.6cqw}
+.brand img{width:8.4cqw;height:8.4cqw;border-radius:50%}
+.brand .t{font:400 3.6cqw/1 var(--serif);color:var(--cream)}
+.brand .s{font:700 1.15cqw/1 var(--label);letter-spacing:0.42cqw;color:var(--gold);margin-top:0.8cqw}
+.brand .m{font:600 0.95cqw/1 var(--label);letter-spacing:0.3cqw;color:var(--mute);margin-top:0.9cqw}
+
+.pad{background:linear-gradient(180deg,#a5823a,var(--gold) 6%,#b8923f);border-radius:1.2cqw;padding:0.55cqw}
+.keys{background:var(--plate);border-radius:0.8cqw;padding:0.6cqw 1.4cqw 1.6cqw;display:grid;grid-template-columns:repeat(10,1fr);
+  grid-template-rows:repeat(4,3.3cqw auto);column-gap:1.75cqw;row-gap:0.15cqw}
+.fl{font:700 1.18cqw/1 var(--label);color:var(--gold);text-align:center;align-self:end;padding-bottom:0.45cqw;white-space:nowrap;letter-spacing:0.02cqw}
+.bracket{align-self:start;margin-top:0.95cqw;border-top:0.16cqw solid var(--gold);border-left:0.16cqw solid var(--gold);border-right:0.16cqw solid var(--gold);height:0.7cqw;position:relative;margin-inline:1.2cqw}
+.bracket b{position:absolute;left:50%;top:-0.85cqw;transform:translateX(-50%);background:var(--plate);padding:0 0.6cqw;font:800 1cqw/1 var(--label);letter-spacing:0.25cqw;color:var(--gold);white-space:nowrap}
+.k{appearance:none;border:0;padding:0;cursor:pointer;border-radius:0.7cqw;background:linear-gradient(180deg,var(--key-top),var(--key));color:var(--key-txt);
+  height:7.2cqw;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0.45cqw 0 #08090a,0 0.6cqw 0.8cqw #000a;transition:transform .04s,box-shadow .04s;font-family:var(--label)}
+.k .mn{flex:1;display:flex;align-items:center;justify-content:center;font:600 2.25cqw/1 var(--label)}
+.k .gl{height:2.35cqw;background:var(--key-band);display:flex;align-items:center;justify-content:center;font:700 1.18cqw/1 var(--label);color:var(--teal);border-top:0.12cqw solid #00000060}
+.k.num .mn{font-size:2.8cqw;font-weight:700}
+.k:active,.k.pressed{transform:translateY(0.35cqw);box-shadow:0 0.1cqw 0 #08090a,0 0.2cqw 0.4cqw #000a}
+.k:focus-visible{outline:0.25cqw solid var(--teal);outline-offset:0.3cqw}
+.k.f{background:linear-gradient(180deg,#e9c46e,var(--gold))}.k.f .mn{color:var(--gold-ink);font-size:3cqw;font-weight:800}.k.f .gl{background:#b08a3a}
+.k.g{background:linear-gradient(180deg,#6fd3b8,var(--teal))}.k.g .mn{color:var(--teal-ink);font-size:3cqw;font-weight:800}.k.g .gl{background:#3e9c84}
+.k.enter{height:auto;grid-row:6 / 9}
+.k.enter .mn{flex-direction:column;gap:0.25cqw;font-size:1.9cqw;letter-spacing:0}
+.k.on .mn{font-size:1.9cqw}
+.k.active-prefix{box-shadow:0 0 0 0.3cqw #fff9,0 0.45cqw 0 #08090a}
+.sup{font-size:.62em;vertical-align:.6em}
+.toast{position:absolute;left:3cqw;top:10.6cqw;background:#000c;color:var(--cream);font:600 1.3cqw/1.3 var(--text);padding:0.6cqw 1.2cqw;border-radius:0.6cqw;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+
+/* ---------- Painéis ---------- */
+.rotate{display:none;background:#0008;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--mute)}
+@media (max-width:620px) and (orientation:portrait){.rotate{display:block}}
+.panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px}
+.card{background:#0b1a16cc;border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0}
+.card h2{font:700 12px var(--label);letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+.regs{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:4px 12px;font:15px/1.5 var(--mono);font-variant-numeric:tabular-nums}
+.regs dt{color:var(--mute)}.regs dd{margin:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.regs .sep{grid-column:1/-1;height:1px;background:var(--line);margin:6px 0}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ctrl button{background:transparent;border:1px solid var(--line);color:var(--cream);border-radius:8px;padding:6px 12px;font:600 13px var(--text);cursor:pointer}
+.ctrl button:hover{border-color:var(--gold)}
+.ctrl button[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+.guide{display:flex;flex-direction:column;gap:6px}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+details:last-child{border-bottom:0}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:8px}
+summary::after{content:"+";color:var(--gold);font-weight:700}
+details[open] summary::after{content:"–"}
+.seq{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 4px;align-items:center}
+.seq kbd{font:600 12px var(--label);background:#2c2d31;border:1px solid #45464b;border-bottom-width:3px;border-radius:5px;padding:2px 7px;color:var(--cream)}
+.seq kbd.f{background:var(--gold);color:var(--gold-ink);border-color:#a5823a}
+.seq kbd.g{background:var(--teal);color:var(--teal-ink);border-color:#3e9c84}
+.seq kbd.n{background:transparent;border-color:transparent;font-family:var(--mono);font-size:13px;padding:2px 2px}
+.res{font-size:13.5px;color:var(--mute)}
+.res b{color:var(--cream);font-family:var(--mono);font-weight:400}
+.run{margin-left:auto;background:transparent;border:1px solid var(--gold);color:var(--gold);border-radius:7px;padding:2px 10px;font:600 12px var(--text);cursor:pointer}
+.run:hover{background:var(--gold);color:var(--gold-ink)}
+footer{color:var(--mute);font-size:12.5px;line-height:1.5}
+@media (max-width:760px){.panels{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="page">
+    <div>
+      <a class="back" href="/">← Prof. Breno · Academia Financeira</a>
+      <h1>Calculadora financeira <span>Prof. Breno</span></h1>
+      <p>Notação RPN e as funções financeiras da HP 12C: TVM, NPV/IRR, amortização, juros simples, datas, títulos, depreciação e estatística. Use o mouse, o toque ou o teclado.</p>
+    </div>
+  </header>
+
+  <div class="rotate">Dica: gire o celular para usar a calculadora na horizontal, com as teclas maiores.</div>
+
+  <div class="calc-shell">
+    <div class="calc" id="calc">
+      <div class="head">
+        <div class="lcd-frame"><div class="lcd" aria-live="polite">
+          <div class="digits" id="digits">0,00</div>
+          <div class="ann"><span id="aF">f</span><span id="aG">g</span><span id="aPre"></span><span class="sp"></span><span id="aBeg">BEGIN</span><span id="aDmy">D.MY</span><span id="aSci"></span></div>
+        </div></div>
+        <div class="brand">
+          <img src="/img/selo-creme.webp" alt="Selo Prof. Breno Academia Financeira">
+          <div><div class="t">Prof. Breno</div><div class="s">ACADEMIA FINANCEIRA</div><div class="m">CALCULADORA FINANCEIRA · RPN</div></div>
+        </div>
+      </div>
+      <div class="toast" id="toast"></div>
+      <div class="pad"><div class="keys" id="keys"></div></div>
+    </div>
+  </div>
+
+  <div class="panels">
+    <section class="card">
+      <h2>Pilha e registradores</h2>
+      <dl class="regs" id="regs"></dl>
+      <div class="ctrl">
+        <button type="button" id="sepComma" aria-pressed="true">Vírgula decimal</button>
+        <button type="button" id="sepDot" aria-pressed="false">Ponto decimal</button>
+        <button type="button" id="resetAll">Limpar tudo</button>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Exemplos para treinar (clique em ▶ para executar)</h2>
+      <div class="guide" id="guide"></div>
+    </section>
+  </div>
+
+  <footer>Teclado do computador: números, <b>,</b> ou <b>.</b>, Enter (ENTER), + − * / , Backspace (apagar dígito), Esc (CLx). Configuração de memória: a calculadora guarda pilha e registradores neste navegador, como a memória contínua da HP 12C. Modo de programação não incluído. Calculadora independente, sem vínculo com a HP Inc.</footer>
+</div>
+<script src="/hp12c-engine.js"></script>
+<script src="/hp12c.js"></script>
+</body>
+</html>
